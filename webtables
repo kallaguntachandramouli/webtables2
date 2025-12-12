@@ -1,0 +1,54 @@
+1.
+package sai;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import java.util.List;
+
+
+public class Webtables {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		WebDriver driver=new ChromeDriver();
+	    driver.get(" https://cosmocode.io/automation-practice-webtable/");
+	    WebElement table=driver.findElement(By.id("countries"));
+	    List<WebElement> rows=table.findElements(By.tagName("tr"));
+	    for(WebElement r:rows) {
+	    	List<WebElement> cols=r.findElements(By.tagName("td"));
+	    	for(WebElement c:cols) {
+	    		System.out.print(c.getText()+" ");
+	    	}
+	    	System.out.println();
+	    }
+	}
+}
+
+
+2.
+package sai;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import java.util.List;
+
+
+public class ListElements {
+
+	public static void main(String[] args) {
+		WebDriver driver=new ChromeDriver();
+		driver.get("https://www.tutorialspoint.com/selenium/practice/webtables.php");//"https://automationexercise.com/"
+		List<WebElement> element=driver.findElements(By.tagName("a"));//img
+		for(WebElement ele:element) {
+			System.out.println(ele.getAttribute("href"));//src
+		
+		}
+		
+	}
+}
+
+
+
+
